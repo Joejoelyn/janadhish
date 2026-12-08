@@ -23,8 +23,8 @@ A premium women's clothing storefront built with React, TypeScript, FastAPI, and
 1. Open the project folder in VS Code or Command Prompt.
 2. Create and activate a virtual environment:
    ```powershell
-   python -m venv venv
-   .\venv\Scripts\Activate.ps1
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1
    ```
 3. Install dependencies:
    ```powershell
@@ -32,12 +32,10 @@ A premium women's clothing storefront built with React, TypeScript, FastAPI, and
    pip install -r requirements.txt
    ```
 4. Create a `.env` file from `.env.example` and add your local secret values.
-5. Build the React storefront from the `web` folder:
+5. Install frontend dependencies and build the React storefront from the project folder:
    ```powershell
-   cd web
-   npm ci
-   npm run build
-   cd ..
+   npm ci --prefix .\web
+   npm --prefix .\web run build
    ```
 6. Start the FastAPI application from the project folder:
    ```powershell
@@ -46,6 +44,28 @@ A premium women's clothing storefront built with React, TypeScript, FastAPI, and
    ```
 7. Open `http://127.0.0.1:8000/`. FastAPI serves the storefront, its static
    files, and API routes from the same origin.
+
+### Local development servers
+
+For frontend hot reload, run the backend and Vite in separate terminals from the
+project folder. Install dependencies once with `pip install -r requirements.txt`
+in the activated virtual environment and `npm ci --prefix .\web`.
+
+Backend terminal:
+```powershell
+python -m backend.manage_schema
+python -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Frontend terminal:
+```powershell
+npm --prefix .\web run dev
+```
+
+Open the Vite URL shown in the frontend terminal (normally
+`http://127.0.0.1:5173/`). Vite proxies API and asset requests to the backend on
+port 8000. Use the production-style local preview above when testing the built
+storefront served directly by FastAPI.
 
 ## Deploy to a domain
 
